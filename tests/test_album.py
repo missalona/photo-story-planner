@@ -1,6 +1,6 @@
 import pytest
 
-from photo_story.album import MAX_PHOTO_BYTES, Refused, add, move, numbered
+from photo_story.album import MAX_PHOTO_BYTES, Album, Refused, add, move, numbered
 
 
 def test_three_photos_get_the_numbers_01_02_03():
@@ -60,3 +60,59 @@ def test_adding_gives_a_new_album_and_does_not_change_the_old_one():
     old = ["baby"]
     assert add(old, "school", size=1000) == ["baby", "school"]
     assert old == ["baby"]
+
+
+def album_with(*photos):
+    album = Album(limit=30)
+    for photo in photos:
+        album.add(photo, size=1000)
+    return album
+
+
+def test_pressing_send_twice_sends_the_album_once():
+    album = album_with("baby", "school")
+    assert album.send() is True
+    assert album.send() is False
+    assert album.sent
+    assert album.photos == ["baby", "school"]
+
+
+@pytest.mark.parametrize("change", [
+    lambda album: album.add("wedding", size=1000),
+    lambda album: album.move(2, 1),
+    lambda album: album.remove(1),
+], ids=["add", "move", "remove"])
+def test_an_album_can_be_changed_before_sending_and_not_after(change):
+    open_album = album_with("baby", "school")
+    change(open_album)
+    assert open_album.photos != ["baby", "school"]
+
+    sent_album = album_with("baby", "school")
+    sent_album.send()
+    with pytest.raises(Refused, match="already sent"):
+        change(sent_album)
+    assert sent_album.photos == ["baby", "school"]
+
+
+@pytest.mark.parametrize("photos", [[], ["baby"]], ids=["empty", "one photo"])
+def test_an_album_with_fewer_than_2_photos_is_not_sent_and_stays_open(photos):
+    album = album_with(*photos)
+    with pytest.raises(Refused, match="at least 2 photos"):
+        album.send()
+    assert not album.sent
+    album.add("school", size=1000)
+    assert album.photos == [*photos, "school"]
+
+
+def test_removing_a_photo_closes_the_gap_in_the_numbers():
+    album = album_with("baby", "school", "wedding")
+    album.remove(2)
+    assert numbered(album.photos) == [("01", "baby"), ("02", "wedding")]
+
+
+@pytest.mark.parametrize("place", [0, 3])
+def test_removing_from_a_place_that_does_not_exist_is_refused(place):
+    album = album_with("baby", "school")
+    with pytest.raises(ValueError):
+        album.remove(place)
+    assert album.photos == ["baby", "school"]
