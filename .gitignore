@@ -1,0 +1,17 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Photos never go into the repo
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.webp
+
+# Made by tools
+node_modules/
+__pycache__/
+.pytest_cache/
+*.log
