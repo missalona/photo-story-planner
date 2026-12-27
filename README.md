@@ -18,7 +18,7 @@ This version has only the first step and the planning. Repairing needs real phot
 | --- | --- | --- |
 | 1. Design | [spec.md](spec.md), [architecture.md](architecture.md) | Done |
 | 2. Place | [architecture.md, section 5](architecture.md#5-place-where-each-part-runs), [.env.example](.env.example) | Done |
-| 3. Manage | [practice.md](practice.md), [CLAUDE.md](CLAUDE.md), the Issues tab and the project board | In progress |
+| 3. Manage | [practice.md](practice.md), [CLAUDE.md](CLAUDE.md), the [tickets](https://github.com/missalona/photo-story-planner/issues) and the [board](https://github.com/users/missalona/projects/1) | Done |
 | 4. Test and eval | `tests/` and `evals/` | Next |
 
 Deployment is the next lesson and is not a part of this exercise. The website itself (milestone `v3 website`) is planned but not built.
