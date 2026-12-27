@@ -1,2 +1,5 @@
 -r requirements.txt
 pytest==9.2.0
+# For the evals: the cases file, and the key from .env
+PyYAML==6.0.5
+python-dotenv==1.2.5

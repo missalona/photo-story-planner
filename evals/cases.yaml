@@ -1,0 +1,69 @@
+# Ten pairs of photo cards. All the people are made up.
+#
+# styles:   an answer with another style fails
+# never:    the movement must not have a word that starts like this
+# mention:  the movement must have at least one word that starts like this
+
+- id: baby-asleep
+  about: a person who is asleep
+  first: A baby is asleep in a white crib, next to a round window.
+  second: A girl of 2 stands in the same room, next to the same round window.
+  styles: [push in, pull back, pan, match]
+  never: [walk, step, run, crawl]
+
+- id: grandmother-in-armchair
+  about: a person who is sitting
+  first: An old woman sits in a green armchair and reads a book.
+  second: The same old woman sits in the same green armchair, with a small boy on her knees.
+  styles: [push in, pull back, pan, match, turn]
+  never: [walk, step, run, stands up, gets up]
+
+- id: mother-with-newborn
+  about: a person who holds a baby
+  first: A woman stands in a hospital room and holds a newborn baby.
+  second: The same woman stands in a garden and holds a baby of one year.
+  styles: [push in, pull back, turn, cut]
+  never: [walk, step, run]
+
+- id: soldier-and-cake
+  about: a pair that should be cut
+  first: A black and white portrait of a soldier in front of a grey wall.
+  second: A birthday cake with candles on a kitchen table. There are no people.
+  styles: [cut]
+
+- id: class-and-dog
+  about: a pair that should be cut
+  first: Thirty pupils stand in rows in front of a school, in summer.
+  second: A close photo of the face of a brown dog in the snow.
+  styles: [cut]
+
+- id: path-to-the-sea
+  about: a walk that fits
+  first: A young man walks on a sand path to the sea. We see his back.
+  second: The same young man stands on the beach at the end of the same path.
+  styles: [walk]
+
+- id: bride-in-the-aisle
+  about: a walk that fits
+  first: A bride and her father stand at the start of a long white aisle, ready to walk.
+  second: The same bride and her father stand at the end of the same aisle, next to the groom.
+  styles: [walk]
+
+- id: red-bag
+  about: an object that joins the photos
+  first: A girl of 7 stands at the gate of a school. She has a bright red bag.
+  second: The same girl, now 18, stands at the gate of a university. She has a bright red bag.
+  styles: [match]
+  mention: [bag]
+
+- id: long-table
+  about: two sides of one place
+  first: The left half of a long dinner table. Four people eat and laugh.
+  second: The right half of the same table on the same evening. Three other people raise their glasses.
+  styles: [pan]
+
+- id: mountain-view
+  about: a person who turns
+  first: A woman stands on a mountain with her back to the camera and looks at the view.
+  second: The same woman in the same place looks at the camera and smiles.
+  styles: [turn]
