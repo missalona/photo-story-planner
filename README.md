@@ -19,7 +19,7 @@ This version has only the first step and the planning. Repairing needs real phot
 | 1. Design | [spec.md](spec.md), [architecture.md](architecture.md) | Done |
 | 2. Place | [architecture.md, section 5](architecture.md#5-place-where-each-part-runs), [.env.example](.env.example) | Done |
 | 3. Manage | [practice.md](practice.md), [CLAUDE.md](CLAUDE.md), the [tickets](https://github.com/missalona/photo-story-planner/issues) and the [board](https://github.com/users/missalona/projects/1) | Done |
-| 4. Test and eval | [tests/](tests) and [evals/](evals) | In progress |
+| 4. Test and eval | [tests/](tests), [evals/](evals) and the [automatic check](.github/workflows/tests.yml) on every pull request | Done |
 
 Deployment is the next lesson and is not a part of this exercise. The website itself (milestone `v3 website`) is planned but not built.
 
@@ -42,4 +42,6 @@ A test has one right answer. An eval asks if the answer of the AI model is good,
 .venv/Scripts/python -m evals.run --yes
 ```
 
-The first command only says the highest price, about 1 cent. The second one asks the real model, so it needs a key in `.env`, and adds the score to `evals/history.csv`.
+The first command only says the highest price, about 1 cent. The second one asks the real model, so it needs a key in `.env`, and adds the score to [evals/history.csv](evals/history.csv).
+
+The first score, on 2026-12-27, is 10 of 10, and the run cost $0.0013. This is one run of ten small cases, so it is a starting point and not a proof. A new case is added whenever a real answer turns out to be bad.
