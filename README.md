@@ -1,0 +1,24 @@
+# Photo Story Planner
+
+A client puts the photos of a life story in order. An AI step then suggests one movement between every two photos, before any money is spent on making the video.
+
+This is an exercise for an AI implementation course. It is a small version, with made-up data, of a real product.
+
+## What is left out, and why
+
+In the full product, old photos are repaired before the planning, and the video clips are made after it:
+
+send the album > repair the photos > **plan the movements** > make the clips
+
+This version has only the first step and the planning. Repairing needs real photos of people, which do not belong in a public repo, and every try costs money. One AI step is enough to show how to design, place, manage and test a product.
+
+## The four stages
+
+| Stage | Where to look | Status |
+| --- | --- | --- |
+| 1. Design | [spec.md](spec.md), [architecture.md](architecture.md) | Done |
+| 2. Place | [architecture.md, section 5](architecture.md#5-place-where-each-part-runs), [.env.example](.env.example) | Done |
+| 3. Manage | [practice.md](practice.md), [CLAUDE.md](CLAUDE.md), the Issues tab and the project board | In progress |
+| 4. Test and eval | `tests/` and `evals/` | Next |
+
+Deployment is the next lesson and is not a part of this exercise. The website itself (milestone `v3 website`) is planned but not built.
