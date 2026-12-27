@@ -3,7 +3,7 @@
 
 def numbered(photos):
     """Give every photo the number of its place: 01, 02, 03."""
-    return [(f"{place:02d}", photo) for place, photo in enumerate(photos, start=1)]
+    return [(f"{place:02d}", photo) for place, photo in enumerate(photos, start=0)]
 
 
 def move(photos, old, new):
