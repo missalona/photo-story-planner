@@ -1,6 +1,20 @@
 # Photo Story Planner
 
-A client puts the photos of a life story in order. An AI step then suggests one movement between every two photos, before any money is spent on making the video.
+A life story film is made from the photos of one person, from childhood until today. This project plans how each photo turns into the next one.
+
+1. A client puts the photos in order and sends the album.
+2. For every two neighbouring photos, Claude writes a short description of a movement that joins them.
+3. In the full product, this description is the base of the prompt for a video generator. The generator animates the two photos and makes a cinematic transition between two periods of a life.
+
+This repo does steps 1 and 2, as code with tests and evals. Step 3 is not here. The planning comes first because a description costs much less than a video, so a bad idea is found before the video is paid for.
+
+An example from the first run of the evals:
+
+| First photo | Second photo | What Claude suggested |
+| --- | --- | --- |
+| A girl of 7 at the gate of a school, with a bright red bag | The same girl, now 18, at the gate of a university, with a bright red bag | **match:** the camera holds on the red bag, and the picture around it changes from the school to the university |
+
+When two photos cannot be joined well, the answer is **cut**: one photo ends and the next one starts.
 
 This is an exercise for an AI implementation course. It is a small version, with made-up data, of a real product.
 
@@ -8,7 +22,7 @@ This is an exercise for an AI implementation course. It is a small version, with
 
 In the full product, old photos are repaired before the planning, and the video clips are made after it:
 
-send the album > repair the photos > **plan the movements** > make the clips
+send the album > repair the photos > **plan the movements** > make the clips with a video generator
 
 This version has only the first step and the planning. Repairing needs real photos of people, which do not belong in a public repo, and every try costs money. One AI step is enough to show how to design, place, manage and test a product.
 
