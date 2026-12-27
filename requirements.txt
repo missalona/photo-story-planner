@@ -1,1 +1,3 @@
 anthropic==2.25.0
+# The time zones. Windows does not have them
+tzdata==2026.6

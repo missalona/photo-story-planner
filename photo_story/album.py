@@ -6,7 +6,7 @@ MAX_PHOTO_BYTES = 50 * 1024 * 1024
 
 
 class Refused(ValueError):
-    """A rule of the album says no. The message is written for the client."""
+    """A rule says no. The message is written for the person who uses the page."""
 
 
 def add(photos, photo, size, limit=MAX_PHOTOS):

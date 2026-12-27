@@ -57,6 +57,7 @@ The model is the only outside service. Everything else is hosted together (secti
 | `albums` | id | client name, email, status, photo limit, sent at, completed at |
 | `photos` | id | album id, position, file key, card |
 | `plans` | first photo id + second photo id | status, style, movement, reason, cost, created at |
+| `daily_use` | date in Israel + album id | number of plans, dollars. Bad answers are counted here too |
 
 The number of a photo is worked out from its position and is not stored, so it can never be missing or used twice. A plan belongs to two photos and not to a place in the album, so moving other photos does not throw it away.
 
@@ -104,7 +105,7 @@ The backend mostly waits: for uploads, for the database and for the model. So it
 | --- | --- | --- |
 | The product, from its users | 40 photos in an album, 50 MB for a photo, 10 wrong passwords, 3 plans a day for an album | A clear message that says what to do |
 | The product, from the limits of the model provider | 5 requests at the same time | On a "too many requests" answer (429): wait and try again, up to 3 times. Then the pair is marked "try again" |
-| The wallet | $1 a day for the model | The expected cost is checked before each request. At the limit, planning stops until tomorrow |
+| The wallet | $1 a day for the model | The highest possible cost is put aside before each request, and the real cost replaces it after the answer. At the limit, planning stops until midnight in Israel |
 
 ### Expected cost
 
