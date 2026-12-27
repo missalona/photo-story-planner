@@ -67,6 +67,9 @@ The number of a photo is worked out from its position and is not stored, so it c
 | Model | Claude Haiku 5.5 | A small choice from a short list. A bigger model is used only if the evals say that it is needed |
 | Answer | A fixed form (JSON) | Code can check it before it is saved |
 | One request | One pair of photos | One failure does not spoil the whole album |
+| Styles | cut, push in, pull back, pan, turn, walk, match | A short list that code can check. The meaning of each one is in [planner.py](photo_story/planner.py) |
+| Effort | Low | A small choice. The model thinks less, so it is faster and cheaper |
+| A bad answer | Not saved, but its cost is counted | It was paid for, so the daily limit has to see it |
 
 The model name is a setting and not a part of the code.
 
